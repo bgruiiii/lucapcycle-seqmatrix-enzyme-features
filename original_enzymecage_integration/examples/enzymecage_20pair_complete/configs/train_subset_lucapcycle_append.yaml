@@ -1,0 +1,46 @@
+# Proposed EnzymeCAGE + LucaPCycle append-config smoke example.
+# The LucaPCycle keys below require the patched loader/model described in the
+# teacher report; original EnzymeCAGE will ignore/fail on these until patched.
+# Run from this package root:
+#   original_enzymecage_integration/examples/enzymecage_20pair_complete/
+
+model: EnzymeCAGE
+interaction_method: geo-enhanced-interaction
+rxn_inner_interaction: True
+pocket_inner_interaction: True
+
+use_prods_info: False
+use_structure: True
+use_drfp: True
+use_esm: True
+esm_model: ESM-C_600M
+
+seed: 42
+num_epochs: 1
+lr_init: 0.0003
+batch_size: 4
+use_gradient_accumulation: False
+weight_col: null
+label_column_name: Label
+
+train_path: splits/train.csv
+valid_path: splits/valid.csv
+test_path: splits/test.csv
+ckpt_dir: checkpoints/lucapcycle_append_20pair
+
+pretrain_model: null
+
+rxn_fp: reaction_features/drfp/rxn2fp.pkl
+protein_gvp_feat: enzyme_features/gvp/gvp_protein_feature.pt
+esm_mean_feature: enzyme_features/esm_sequence/seq2feature.pkl
+esm_node_feature: enzyme_features/esm_pocket_node/esm_node_feature.pt
+mol_conformation: reaction_features/molecule_conformation
+reaction_center: reaction_features/reacting_center/reacting_center.pkl
+
+use_lucapcycle: true
+lucapcycle_feature_path: enzyme_features/lucapcycle/lucapcycle_features_for_subset.npz
+lucapcycle_feature_key: concat_pooled_vec
+lucapcycle_input_dim: 512
+lucapcycle_project_dim: 128
+lucapcycle_missing_policy: error
+checkpoint_load_mode: none

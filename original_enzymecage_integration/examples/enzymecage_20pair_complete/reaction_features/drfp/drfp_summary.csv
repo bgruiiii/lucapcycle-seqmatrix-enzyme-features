@@ -1,0 +1,6 @@
+CANO_RXN_SMILES,shape,dtype,source_file,copied,notes
+CC(=O)Cc1ccccc1.NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4c...,"(2048,)",float32,reaction_features.npz,True,
+CC(C)C[C@@H](O)C(=O)O.NC(=O)c1ccc[n+]([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O...,"(2048,)",float32,reaction_features.npz,True,
+COc1cc(CO)ccc1O.O=O>>COc1cc(C=O)ccc1O.OO,"(2048,)",float32,reaction_features.npz,True,
+NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C...,"(2048,)",float32,reaction_features.npz,True,
+NC(=O)c1ccc[n+]([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc5...,"(2048,)",float32,reaction_features.npz,True,

@@ -1,13 +1,49 @@
-# LucaPCycle Seq-Matrix Enzyme Feature Delivery Package
+# LucaPCycle Features + Original EnzymeCAGE Integration
 
 Date: 2026-06-29
 
-This package summarizes the LucaPCycle `seq_matrix` M1+M2 enzyme feature export
-for 195,743 UniProt enzyme sequences.
+This repository contains two related deliverables:
 
-## Main Result
+1. `lucapcycle_feature_export/`
+   The completed LucaPCycle `seq_matrix` M1/M2/fusion enzyme feature export and
+   audit package.
 
-The full feature export passed local audit:
+2. `original_enzymecage_integration/`
+   The teacher-facing report and example package for adding LucaPCycle
+   enzyme features to the original EnzymeCAGE training workflow.
+
+The current EnzymeCAGE integration target is the original EnzymeCAGE model
+line. It is not the archived `bio_vector` / R3 retrieval training line.
+
+## Repository Map
+
+```text
+lucapcycle-seqmatrix-enzyme-features/
+  README.md
+  lucapcycle_feature_export/
+    README.md
+    docs/
+    evidence/
+    examples/
+    scripts/
+  original_enzymecage_integration/
+    README.md
+    docs/
+    code_appendix/
+    evidence/
+    examples/
+    scripts/
+```
+
+## LucaPCycle Feature Export
+
+Location:
+
+```text
+lucapcycle_feature_export/
+```
+
+Main result:
 
 ```text
 FULL_FEATURE_SHARDS_STATUS=PASS
@@ -21,56 +57,89 @@ missing_shards=0
 
 Feature keys:
 
-```text
-M1      = embedding_pooled_vec  # ESM2-3B matrix branch pooled feature, 2560 dims
-M2      = seq_pooled_vec        # sequence/BPE branch pooled feature, 1024 dims
-fusion  = concat_pooled_vec     # fused M1+M2 representation, 512 dims
-primary downstream feature = concat_pooled_vec
-```
+| Name | NPZ key | Shape |
+|---|---|---:|
+| M1 | `embedding_pooled_vec` | `(N, 2560)` |
+| M2 | `seq_pooled_vec` | `(N, 1024)` |
+| fusion | `concat_pooled_vec` | `(N, 512)` |
 
-`prob` and `label` are retained only as audit fields. They are not downstream
-enzyme features.
-
-## Package Contents
+Recommended first downstream feature:
 
 ```text
-README.md
-docs/TEACHER_REPORT.md
-docs/FEATURE_SCHEMA.md
-examples/sample20_feature_examples.md
-examples/data/sample20_lucapcycle_embeddings.npz
-examples/data/sample20_lucapcycle_feature_manifest.csv
-examples/data/sample20_lucapcycle_feature_audit.json
-examples/data/sample20_vector_preview_first8.csv
-scripts/load_feature_shards_example.py
-evidence/LUCAPCYCLE_SEQ_MATRIX_FEATURE_GATEF1_SAMPLE20_LOCAL_AUDIT_2026-06-28.md
-evidence/LUCAPCYCLE_SEQ_MATRIX_FEATURE_GATEF2_PILOT100_LOCAL_AUDIT_2026-06-28.md
-evidence/gateF3_FINAL_full_feature_return_FOR_LOCAL_AUDIT.md
+concat_pooled_vec
 ```
 
-## Data Location
+`prob` and `label` are audit fields only. They are not downstream EnzymeCAGE
+training features.
 
-The full data were generated on HPC at:
+Full data location on HPC:
 
 ```text
 /public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812
 ```
 
-The feature root contains 196 shard NPZ files plus per-shard manifests and audit
-JSON files. Total output size reported by the final audit was `3.3G`.
+The full `3.3G` feature root is not included in this lightweight GitHub
+package.
 
-The full NPZ shard files are not included in this lightweight GitHub package.
-For sharing the actual arrays, use a release artifact, Git LFS, institutional
-storage, or a data repository.
+## Original EnzymeCAGE Integration
 
-## Included Sample Data
-
-The package includes the real Gate F1 sample20 NPZ and derived vector preview:
+Location:
 
 ```text
-examples/data/sample20_lucapcycle_embeddings.npz
-examples/data/sample20_vector_preview_first8.csv
+original_enzymecage_integration/
 ```
 
-The Markdown example table is generated directly from this NPZ and shows the
-first five numeric values of M1, M2, and fusion vectors for all 20 examples.
+This module contains:
+
+- a complete teacher-facing report;
+- original EnzymeCAGE training-code appendix;
+- source-code pitfall audit;
+- proposed LucaPCycle integration points;
+- training strategy and ablation recommendations;
+- joined evidence examples;
+- the HPC request and returned complete 20-pair example package.
+
+Current status:
+
+```text
+The joined evidence examples are real, but they are not train-ready.
+The complete 20-pair EnzymeCAGE example has been returned from HPC and passed
+local structural smoke validation.
+Full PyG forward validation still requires torch, torch_geometric, rdkit, and
+the patched LucaPCycle loader/model.
+```
+
+The HPC request to generate the complete example is:
+
+```text
+original_enzymecage_integration/docs/HPC_20PAIR_COMPLETE_ENZYMECAGE_EXAMPLE_REQUEST_2026-06-29.md
+```
+
+Returned archive checksum retained for audit:
+
+```text
+enzymecage_20pair_complete_20260629.tar.gz.sha256
+```
+
+Unpacked target:
+
+```text
+original_enzymecage_integration/examples/enzymecage_20pair_complete/
+```
+
+## Quick Checks
+
+Load the current joined evidence example:
+
+```bash
+python3 original_enzymecage_integration/scripts/load_joined_overlap5_example.py
+```
+
+Run the 20-pair structural smoke test:
+
+```bash
+python3 original_enzymecage_integration/scripts/smoke_test_enzymecage_20pair_complete.py
+```
+
+The second command should pass structural checks. It does not run the full
+PyTorch Geometric forward pass.

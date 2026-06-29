@@ -1,0 +1,9 @@
+# Expected smoke test checks
+# Run these manually or via the patched EnzymeCAGE loader
+
+gvp_protein_feature.pt: keys=20, each value is a dict of tensors
+esm_node_feature.pt: keys=20, each value is a tensor (N_nodes, 1152)
+seq2feature.pkl: keys=20, each value is a numpy array (1152,)
+rxn2fp.pkl: keys=5, each value is a numpy array (2048,)
+reacting_center.pkl: keys=5, each value is a dict with substrate/product indices
+lucapcycle_features_for_subset.npz: uniprot_id=(20,), embedding_pooled_vec=(20, 2560), seq_pooled_vec=(20, 1024), concat_pooled_vec=(20, 512)

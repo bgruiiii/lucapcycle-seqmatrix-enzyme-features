@@ -1,0 +1,34 @@
+{
+  "created": "2026-06-29",
+  "source_training_table": "custom/github_upload/reaction_enzyme_microbe_training_clean_2026-06-01/tables/reaction_enzyme_pairs.csv",
+  "source_reaction_features": "custom/github_upload/reaction_enzyme_microbe_training_clean_2026-06-01/features/reaction/reaction_features.npz",
+  "source_lucapcycle_sample20": "custom/docs/bio_vector/sample20_lucapcycle_embeddings.npz",
+  "overlap_uid_count": 5,
+  "selected_rows": 5,
+  "uids": [
+    "A0A011QK89",
+    "A0A017SP50",
+    "A0A017SR40",
+    "O74945",
+    "Q6CPV1"
+  ],
+  "feature_shapes": {
+    "drfp": [
+      5,
+      2048
+    ],
+    "lucapcycle_m1": [
+      5,
+      2560
+    ],
+    "lucapcycle_m2": [
+      5,
+      1024
+    ],
+    "lucapcycle_concat": [
+      5,
+      512
+    ]
+  },
+  "warning": "prob and label from LucaPCycle are audit-only fields and are not training features."
+}
