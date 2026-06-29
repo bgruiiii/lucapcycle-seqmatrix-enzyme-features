@@ -1,0 +1,294 @@
+{
+  "feature_keys": {
+    "concat_pooled_vec": {
+      "dtype": "float32",
+      "finite": true,
+      "inf_count": 0,
+      "max": 1.0,
+      "mean": -0.029258716851472855,
+      "min": -1.0,
+      "nan_count": 0,
+      "shape": [
+        20,
+        512
+      ],
+      "std": 0.7894189953804016
+    },
+    "embedding_matrix_max": {
+      "dtype": "float32",
+      "finite": true,
+      "inf_count": 0,
+      "max": 14.696939468383789,
+      "mean": 0.3286758065223694,
+      "min": -1.0148944854736328,
+      "nan_count": 0,
+      "shape": [
+        20,
+        2560
+      ],
+      "std": 0.33996421098709106
+    },
+    "embedding_matrix_mean": {
+      "dtype": "float32",
+      "finite": true,
+      "inf_count": 0,
+      "max": 14.056390762329102,
+      "mean": 0.0011447820579633117,
+      "min": -1.5300253629684448,
+      "nan_count": 0,
+      "shape": [
+        20,
+        2560
+      ],
+      "std": 0.2571810483932495
+    },
+    "embedding_pooled_vec": {
+      "dtype": "float32",
+      "finite": true,
+      "inf_count": 0,
+      "max": 14.090071678161621,
+      "mean": 0.0017223021714016795,
+      "min": -1.6034542322158813,
+      "nan_count": 0,
+      "shape": [
+        20,
+        2560
+      ],
+      "std": 0.2285534292459488
+    },
+    "label": {
+      "dtype": "int32",
+      "shape": [
+        20
+      ]
+    },
+    "prob": {
+      "dtype": "float64",
+      "finite": true,
+      "inf_count": 0,
+      "max": 0.004012573976069689,
+      "mean": 0.0004920287243294297,
+      "min": 3.0783376132603735e-05,
+      "nan_count": 0,
+      "shape": [
+        20
+      ],
+      "std": 0.0008918239876710358
+    },
+    "seq_matrix_max": {
+      "dtype": "float32",
+      "finite": true,
+      "inf_count": 0,
+      "max": 5.140375137329102,
+      "mean": 0.0010658022947609425,
+      "min": -4.8434576988220215,
+      "nan_count": 0,
+      "shape": [
+        20,
+        1024
+      ],
+      "std": 0.878254234790802
+    },
+    "seq_matrix_mean": {
+      "dtype": "float32",
+      "finite": true,
+      "inf_count": 0,
+      "max": 5.140373229980469,
+      "mean": 0.0010642658453434706,
+      "min": -4.843459129333496,
+      "nan_count": 0,
+      "shape": [
+        20,
+        1024
+      ],
+      "std": 0.8782542943954468
+    },
+    "seq_pooled_vec": {
+      "dtype": "float32",
+      "finite": true,
+      "inf_count": 0,
+      "max": 5.140373229980469,
+      "mean": 0.0010642664274200797,
+      "min": -4.843459129333496,
+      "nan_count": 0,
+      "shape": [
+        20,
+        1024
+      ],
+      "std": 0.8782540559768677
+    },
+    "seqs": {
+      "dtype": "object",
+      "shape": [
+        20
+      ]
+    },
+    "uids": {
+      "dtype": "object",
+      "shape": [
+        20
+      ]
+    }
+  },
+  "output_paths": {
+    "audit_json": "/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF1_sample20_embeddings_20260628_183911/outputs/sample20_lucapcycle_feature_audit.json",
+    "manifest": "/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF1_sample20_embeddings_20260628_183911/outputs/sample20_lucapcycle_feature_manifest.csv",
+    "npz": "/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF1_sample20_embeddings_20260628_183911/outputs/sample20_lucapcycle_embeddings.npz"
+  },
+  "prediction_alignment": {
+    "compared_count": 20,
+    "details": [
+      {
+        "abs_diff": 3.2741809263825417e-11,
+        "gate2_prob": 3.4384767786832526e-05,
+        "match": true,
+        "uid": "A0A009IHW8",
+        "wrapper_prob": 3.438473504502326e-05
+      },
+      {
+        "abs_diff": 2.0843786766033823e-17,
+        "gate2_prob": 0.0001751607051119,
+        "match": true,
+        "uid": "A0A011QK89",
+        "wrapper_prob": 0.00017516070511192083
+      },
+      {
+        "abs_diff": 1.6007106751203537e-10,
+        "gate2_prob": 5.759384293924086e-05,
+        "match": true,
+        "uid": "A0A017SP50",
+        "wrapper_prob": 5.7593682868173346e-05
+      },
+      {
+        "abs_diff": 9.094947017729282e-11,
+        "gate2_prob": 4.689045817940496e-05,
+        "match": true,
+        "uid": "A0A017SPL2",
+        "wrapper_prob": 4.689036722993478e-05
+      },
+      {
+        "abs_diff": 0.0,
+        "gate2_prob": 3.0783376132603735e-05,
+        "match": true,
+        "uid": "A0A017SR40",
+        "wrapper_prob": 3.0783376132603735e-05
+      },
+      {
+        "abs_diff": 1.3552527156068805e-20,
+        "gate2_prob": 9.969988605007528e-05,
+        "match": true,
+        "uid": "A0A023GS28",
+        "wrapper_prob": 9.969988605007529e-05
+      },
+      {
+        "abs_diff": 8.731149137020111e-11,
+        "gate2_prob": 8.619967411505058e-05,
+        "match": true,
+        "uid": "A0A023GS29",
+        "wrapper_prob": 8.619958680355921e-05
+      },
+      {
+        "abs_diff": 5.5294310796760726e-18,
+        "gate2_prob": 0.0002443958655931,
+        "match": true,
+        "uid": "A0A023W421",
+        "wrapper_prob": 0.00024439586559310555
+      },
+      {
+        "abs_diff": 2.0372672803305528e-10,
+        "gate2_prob": 0.0004079266509506,
+        "match": true,
+        "uid": "P19918",
+        "wrapper_prob": 0.00040792644722387195
+      },
+      {
+        "abs_diff": 7.275956836810468e-10,
+        "gate2_prob": 0.0002537955879233,
+        "match": true,
+        "uid": "P19916",
+        "wrapper_prob": 0.00025379486032761633
+      },
+      {
+        "abs_diff": 9.313225772175637e-10,
+        "gate2_prob": 0.0010095335310325,
+        "match": true,
+        "uid": "P13071",
+        "wrapper_prob": 0.0010095344623550773
+      },
+      {
+        "abs_diff": 5.587935411263678e-09,
+        "gate2_prob": 0.0040125795640051,
+        "match": true,
+        "uid": "P16101",
+        "wrapper_prob": 0.004012573976069689
+      },
+      {
+        "abs_diff": 7.144892316679474e-17,
+        "gate2_prob": 0.0008328084368258,
+        "match": true,
+        "uid": "P0C2K8",
+        "wrapper_prob": 0.0008328084368258715
+      },
+      {
+        "abs_diff": 3.958121029285638e-09,
+        "gate2_prob": 0.001170620904304,
+        "match": true,
+        "uid": "P0C2K5",
+        "wrapper_prob": 0.0011706248624250293
+      },
+      {
+        "abs_diff": 8.731149137020111e-11,
+        "gate2_prob": 8.78000573720783e-05,
+        "match": true,
+        "uid": "Q9Y802",
+        "wrapper_prob": 8.779997006058693e-05
+      },
+      {
+        "abs_diff": 6.776263578034403e-21,
+        "gate2_prob": 4.271927173249424e-05,
+        "match": true,
+        "uid": "O74945",
+        "wrapper_prob": 4.2719271732494235e-05
+      },
+      {
+        "abs_diff": 5.820766355892071e-10,
+        "gate2_prob": 0.0010961315128952,
+        "match": true,
+        "uid": "Q81ZW1",
+        "wrapper_prob": 0.0010961320949718356
+      },
+      {
+        "abs_diff": 0.0,
+        "gate2_prob": 4.3942352931480855e-05,
+        "match": true,
+        "uid": "D4A2Z8",
+        "wrapper_prob": 4.3942352931480855e-05
+      },
+      {
+        "abs_diff": 0.0,
+        "gate2_prob": 5.4474610806209967e-05,
+        "match": true,
+        "uid": "Q6CIT4",
+        "wrapper_prob": 5.4474610806209967e-05
+      },
+      {
+        "abs_diff": 5.4569682106375694e-11,
+        "gate2_prob": 5.313499059411697e-05,
+        "match": true,
+        "uid": "Q6CPV1",
+        "wrapper_prob": 5.3134936024434865e-05
+      }
+    ],
+    "gate2_csv": "/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/prediction_outputs/sample20_binary_predicted.csv",
+    "max_abs_diff": 5.587935411263678e-09,
+    "prob_match": true,
+    "prob_match_count": 20,
+    "prob_mismatch_count": 0
+  },
+  "source_hashes": {
+    "batch_converter.py": "2d7d7186b5aad91c71b2a952ca07c6e053567b2b74aaf79327655fa77c5bc38e",
+    "encoder.py": "84e176e65a1791237c8206dceffc9eb57a079ad48e20fc217dbd47c2a6805ed4",
+    "prediction_v2.py": "00ae24d446aba2f69cec41646b4effa19cfd558c4da1dafd54dc5d35892581cf",
+    "utils.py": "30aca74656e277ff7d154ffda1b5fb37695a9e53c2d2693498ae5e719b6aa460"
+  }
+}
